@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JHBio — Mobile App &amp; Game Studio</title>
+<meta name="description" content="JHBio is an independent mobile app and game studio based in Incheon, Republic of Korea. We design, build and publish small, polished apps and games for iOS and Android.">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JHBio — Mobile App &amp; Game Studio">
+<meta property="og:description" content="Independent mobile app and game studio based in Incheon, Republic of Korea.">
+<meta property="og:url" content="https://huweetie.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f6f2'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M22 18v28M42 18v28M22 32h20' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f7f6f2;
+    --ink:#111111;
+    --ink-soft:#4a4a46;
+    --line:#111111;
+    --card:#ffffff;
+    --accent:#2f5d50;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:10;
+    background:rgba(247,246,242,.92);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:2px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.02em;font-size:19px}
+  .brand svg{display:block;width:34px;height:34px}
+  .nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+  .nav a.navlink{
+    display:inline-block;padding:7px 11px;border-radius:999px;text-decoration:none;
+    font-size:14px;font-weight:600;color:var(--ink-soft);border:2px solid transparent;
+  }
+  .nav a.navlink:hover{color:var(--ink);border-color:var(--line)}
+
+  /* hero */
+  .hero{padding:64px 0 44px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    border:2px solid var(--line);border-radius:999px;padding:5px 13px;
+    font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--card);
+  }
+  h1{
+    font-size:clamp(34px,7vw,62px);
+    line-height:1.08;letter-spacing:-.02em;margin:18px 0 16px;font-weight:850;
+  }
+  h1 .accent{color:var(--accent)}
+  .lede{font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:620px;margin:0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;font-size:15px;
+    padding:13px 22px;border-radius:999px;border:2px solid var(--line);background:var(--ink);color:#fff;
+  }
+  .btn.ghost{background:var(--card);color:var(--ink)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn{transition:transform .15s ease}
+
+  /* section */
+  section{padding:44px 0;border-top:2px solid var(--line)}
+  h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em;margin:0 0 8px;font-weight:850}
+  .sub{color:var(--ink-soft);margin:0 0 28px;max-width:640px}
+
+  /* facts row */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fact{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+  .fact b{display:block;font-size:22px;line-height:1.2;margin-bottom:4px}
+  .fact span{font-size:13.5px;color:var(--ink-soft)}
+
+  /* apps */
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .app{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;flex-direction:column;gap:8px;
+  }
+  .app h3{margin:0;font-size:19px;letter-spacing:-.01em}
+  .app .tag{
+    align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    border:2px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ink-soft);
+  }
+  .app p{margin:2px 0 0;font-size:14.5px;color:var(--ink-soft)}
+  .app .plat{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+
+  /* support */
+  .support{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+  .panel{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:24px}
+  .panel h3{margin:0 0 6px;font-size:18px}
+  .panel p{margin:0 0 14px;color:var(--ink-soft);font-size:14.5px}
+  .kv{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .kv li{display:flex;gap:10px;font-size:14.5px;align-items:baseline}
+  .kv dt,.kv .k{min-width:96px;font-weight:700;color:var(--ink)}
+  .kv .v{color:var(--ink-soft);word-break:break-all}
+  a.mail{font-weight:750;text-decoration:none;border-bottom:2px solid var(--accent);color:var(--accent)}
+
+  /* footer */
+  footer.site{border-top:2px solid var(--line);padding:34px 0 44px;background:#fffefb}
+  .biz{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 22px;font-size:13.5px;color:var(--ink-soft)}
+  .biz div{padding:6px 0;display:flex;gap:8px;flex-wrap:wrap}
+  .biz dt{font-weight:700;color:var(--ink);margin:0}
+  .biz dd{margin:0}
+  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;font-size:13.5px;color:var(--ink-soft)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+  .foot-links a{text-decoration:none;font-weight:700;border-bottom:2px solid var(--ink)}
+  .foot-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+  @media (max-width:720px){
+    .hero{padding:44px 0 32px}
+    .facts{grid-template-columns:1fr}
+    .support{grid-template-columns:1fr}
+    .biz{grid-template-columns:1fr}
+    .nav{flex-direction:column;align-items:flex-start;gap:8px}
+    .nav ul{gap:2px}
+    .nav a.navlink{padding:6px 9px;font-size:13px}
+    section{padding:34px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="JHBio home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="13" fill="#f7f6f2" stroke="#111" stroke-width="4"/>
+        <path d="M23 18v28M41 18v28M23 32h18" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>JHBio</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="navlink" href="#studio">Studio</a></li>
+        <li><a class="navlink" href="#apps">Apps</a></li>
+        <li><a class="navlink" href="#support">Support</a></li>
+        <li><a class="navlink" href="privacy.html">Privacy</a></li>
+        <li><a class="navlink" href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero">
+    <span class="kicker">Mobile App &amp; Game Studio</span>
+    <h1>Small apps and games,<br><span class="accent">made carefully.</span></h1>
+    <p class="lede">
+      JHBio is an independent studio based in Incheon, Republic of Korea. We design, build and publish
+      mobile apps and games for iOS and Android — focused on clear ideas, tight controls and a finish
+      that holds up in daily use.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#apps">See our apps</a>
+      <a class="btn ghost" href="#support">Contact support</a>
+    </div>
+  </div>
+
+  <section id="studio">
+    <div class="wrap">
+      <h2>Studio</h2>
+      <p class="sub">
+        A one-team studio working across casual games, small lifestyle apps and productivity tools.
+        Everything we publish is built and maintained in-house, from the first prototype to store
+        releases and updates.
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <b>Apps &amp; Games</b>
+          <span>Casual games, lifestyle apps and productivity tools</span>
+        </div>
+        <div class="fact">
+          <b>iOS &amp; Android</b>
+          <span>Built with Unity, SwiftUI and Flutter</span>
+        </div>
+        <div class="fact">
+          <b>Incheon, Korea</b>
+          <span>Independent studio, publishing worldwide</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>Our apps</h2>
+      <p class="sub">A selection of what we have built and published. Titles are available on the Apple App Store and Google Play.</p>
+
+      <div class="apps">
+
+        <article class="app">
+          <span class="tag">Game</span>
+          <h3>DUNCLE</h3>
+          <p>A casual hero-collecting adventure where three heroes take turns through short, punchy stages, with skins and gear to collect.</p>
+          <div class="plat">iOS</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Game</span>
+          <h3>GRIMOO</h3>
+          <p>A 2D pixel survivor roguelite RPG. Survive waves, stack upgrades and push deeper each run.</p>
+          <div class="plat">iOS</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Game</span>
+          <h3>Bus Out: Rush Hour</h3>
+          <p>A quick-session puzzle game about clearing a crowded bus terminal before the clock runs out.</p>
+          <div class="plat">iOS · Android</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Game</span>
+          <h3>Odd Company</h3>
+          <p>A vertical deck-building auto-battler. Assemble a strange crew, place your tokens and watch the fight play out.</p>
+          <div class="plat">iOS</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Lifestyle</span>
+          <h3>SoldOutSoon</h3>
+          <p>A wedding and event planning companion that helps couples tick off checklists and keep the big day on track.</p>
+          <div class="plat">iOS</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Productivity</span>
+          <h3>FocusRoom</h3>
+          <p>A minimal focus timer that turns a work session into a small, quiet room of your own.</p>
+          <div class="plat">iOS</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Game</span>
+          <h3>HeavyWorkyDay</h3>
+          <p>A lighthearted workday game about getting through the grind with a little humour.</p>
+          <div class="plat">iOS · Android</div>
+        </article>
+
+        <article class="app">
+          <span class="tag">Utility</span>
+          <h3>FortyFable</h3>
+          <p>A small storytelling utility for capturing and keeping short everyday stories.</p>
+          <div class="plat">iOS · Android</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <p class="sub">Questions about an app, a purchase or a bug? Email us and we will get back to you.</p>
+      <div class="support">
+        <div class="panel">
+          <h3>Contact us</h3>
+          <p>Include the app name, your device model and the version shown in the app settings so we can help faster.</p>
+          <ul class="kv">
+            <li><span class="k">Email</span><span class="v"><a class="mail" href="mailto:huweetie@gmail.com">huweetie@gmail.com</a></span></li>
+            <li><span class="k">Phone</span><span class="v"><a href="tel:+821064533019">+82-10-6453-3019</a></span></li>
+            <li><span class="k">Hours</span><span class="v">Mon–Fri, 10:00–18:00 (KST)</span></li>
+            <li><span class="k">Reply time</span><span class="v">Usually within 2 business days</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Business</h3>
+          <p>For partnerships, publishing or store enquiries, contact the studio directly.</p>
+          <ul class="kv">
+            <li><span class="k">Studio</span><span class="v">JHBio (제이에이치 바이오)</span></li>
+            <li><span class="k">Location</span><span class="v">Incheon, Republic of Korea</span></li>
+            <li><span class="k">Email</span><span class="v"><a class="mail" href="mailto:huweetie@gmail.com">huweetie@gmail.com</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <dl class="biz">
+      <div><dt>Business Name</dt><dd>JHBio (제이에이치 바이오)</dd></div>
+      <div><dt>Representative</dt><dd>Junhu Ha (하준후)</dd></div>
+      <div><dt>Business Registration No.</dt><dd>896-51-01019</dd></div>
+      <div><dt>E-Commerce License</dt><dd>제2026-인천서해-0161호</dd></div>
+      <div><dt>Address</dt><dd>401~403, 109 Gajaeul-ro, Seohae-gu, Incheon, 22830, Republic of Korea</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:huweetie@gmail.com">huweetie@gmail.com</a> · +82-10-6453-3019</dd></div>
+    </dl>
+    <div class="foot-row">
+      <span>© <span id="yr">2026</span> JHBio. All rights reserved.</span>
+      <span class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
